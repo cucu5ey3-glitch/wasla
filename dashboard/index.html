@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AbdullahBot">
+  <meta name="format-detection" content="telephone=no">
+  <title>AbdullahBot — منصة بوت واتساب الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./landing.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+</head>
+<body>
+  <div class="background"><div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div></div>
+
+  <!-- NAVBAR -->
+  <nav class="lp-nav" id="lpNav">
+    <a href="#hero" class="lp-nav-brand">
+      <div class="lp-nav-logo">&#x1F916;</div>
+      <div class="lp-nav-title">AbdullahBot<small>منصة بوت واتساب</small></div>
+    </a>
+    <div class="lp-nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#how-it-works">طريقة العمل</a>
+      <a href="#about">عن المطور</a>
+      <a href="./login.html" class="btn-login-nav">&#x1F512; تسجيل الدخول</a>
+      <a href="./register.html" class="btn-reg-nav">&#x2728; ابدأ مجانا</a>
+    </div>
+    <button class="lp-hamburger" id="lpHamburger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="lp-mobile-menu" id="lpMobileMenu">
+    <a href="#features" onclick="closeMobileMenu()">&#x1F31F; المميزات</a>
+    <a href="#how-it-works" onclick="closeMobileMenu()">&#x1F4F1; طريقة العمل</a>
+    <a href="#about" onclick="closeMobileMenu()">&#x1F464; عن المطور</a>
+    <a href="./login.html" onclick="closeMobileMenu()">&#x1F512; تسجيل الدخول</a>
+    <a href="./register.html" onclick="closeMobileMenu()">&#x2728; ابدأ مجانا</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="lp-hero" id="hero">
+    <div class="lp-hero-bg-orb orb1"></div>
+    <div class="lp-hero-bg-orb orb2"></div>
+    <div class="lp-hero-bg-orb orb3"></div>
+    <div class="lp-hero-inner">
+      <div class="lp-hero-content">
+        <div class="lp-hero-badge">&#x1F50D; منصة نشطة الآن</div>
+        <p class="lp-hero-name">صانع الموقع</p>
+        <h1 class="lp-hero-title"><span>عبدالله الحلو</span></h1>
+        <p class="lp-hero-subtitle">منصة ذكية لإدارة وتشغيل بوت WhatsApp الخاص بك بسهولة</p>
+        <p class="lp-hero-desc">تواصل مع عملائك تلقائيااً، أدِر رسائلك، ووحّد جميع محادثات واتساب في لوحة تحكم واحدة احترافية.</p>
+        <div class="lp-hero-buttons">
+          <a href="./register.html" class="btn-hero btn-primary">&#x1F680; ابدأ الآن</a>
+          <a href="./login.html" class="btn-hero btn-secondary">&#x1F512; تسجيل الدخول</a>
+        </div>
+        <div class="lp-hero-stats">
+          <div><div class="lp-hero-stat-value">+5K</div><div class="lp-hero-stat-label">مستخدم نشط</div></div>
+          <div><div class="lp-hero-stat-value">99.9%</div><div class="lp-hero-stat-label">وقت التشغيل</div></div>
+          <div><div class="lp-hero-stat-value">24/7</div><div class="lp-hero-stat-label">دعم فني</div></div>
+        </div>
+      </div>
+      <div class="lp-hero-visual">
+        <div class="lp-portrait-frame">
+          <div class="lp-portrait-glow"></div>
+          <div class="lp-float-badge badge-1">&#x1F4F1; WhatsApp Bot</div>
+          <div class="lp-float-badge badge-2">&#x26A1; سريع وآمن</div>
+          <div class="lp-float-badge badge-3">&#x1F512; Multi-Session</div>
+          <div class="lp-portrait-card">
+            <div class="lp-portrait-img-wrapper">
+              <!-- =========================================
+                   ضع صورتك الشخصية هنا:
+                   <img src="./assets/abdullah.jpg" alt="عبدالله الحلو">
+                   ========================================= -->
+              <div class="lp-portrait-placeholder">
+                <span class="icon">&#x1F464;</span>
+                <span>ضع صورتك هنا</span>
+              </div>
+            </div>
+            <div class="lp-portrait-info">
+              <div class="lp-portrait-name">عبدالله الحلو</div>
+              <div class="lp-portrait-role">مطور ومهندس برمجيات</div>
+              <div class="lp-portrait-tags">
+                <span class="lp-portrait-tag">Node.js</span>
+                <span class="lp-portrait-tag">Baileys</span>
+                <span class="lp-portrait-tag">AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="landing-section" id="features">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-label lp-reveal">&#x1F31F; المميزات</div>
+      <h2 class="section-title lp-reveal lp-reveal-delay-1">كل ما تحتاجه في <span>مكان واحد</span></h2>
+      <p class="section-desc lp-reveal lp-reveal-delay-2" style="margin:0 auto">أدوات متكاملة لإدارة بوت الواتساب الخاص بك بأقصى كفاءة</p>
+    </div>
+    <div class="lp-features-grid">
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-1">
+        <div class="lp-feature-icon green">&#x1F4F1;</div>
+        <h3>ربط WhatsApp</h3>
+        <p>اربط حساب واتساب الخاص بك بالضغط على زر الربط. يظهر QR Code أو يمكنك استخدام كود الربط مباشرة.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-2">
+        <div class="lp-feature-icon blue">&#x1F4F1;</div>
+        <h3>QR Code فوري</h3>
+        <p>اعرض رمز QR مباشرة في لوحة التحكم لربط جهازك بالواتساب بكل سهولة وسرعة.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-3">
+        <div class="lp-feature-icon purple">&#x1F522;</div>
+        <h3>كود الربط Pairing</h3>
+        <p>احصل على كود ربط فريد واردله عبر رقم هاتفك مباشرة بدون الحاجة لمسح QR Code.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-1">
+        <div class="lp-feature-icon orange">&#x1F9E1;</div>
+        <h3>إدارة الجلسة</h3>
+        <p>تحكم كامل في جلسة الواتساب — تشغيل، إيقاف، إعادة تشغيل، أو تسجيل الخروج من الجلسة.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-2">
+        <div class="lp-feature-icon indigo">&#x2699;&#xFE0F;</div>
+        <h3>إعدادات البوت</h3>
+        <p>عدّل اسم البوت ونموذج الذكاء الاصطناعي واستجابة الرسائل من واجهة سهلة الاستخدام.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-3">
+        <div class="lp-feature-icon red">&#x1F4AC;</div>
+        <h3>التحكم في الردود</h3>
+        <p>فعّل أو عطّل ردود البوت التلقائية، وسيطر على كل ما يرسله البوت لعملائك.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-1">
+        <div class="lp-feature-icon green">&#x1F465;</div>
+        <h3>إدارة المستخدمين</h3>
+        <p>عرض جميع المشتركين وصلاحياتهم (admin / user) مع إمكانية ترقية أي حساب للمدير.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-2">
+        <div class="lp-feature-icon blue">&#x1F512;</div>
+        <h3>حماية الحساب</h3>
+        <p>نظام مصادقة JWT مع تشفير كلمات المرور بـ bcrypt — أمان تام لبياناتك وبيانات عملائك.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-3">
+        <div class="lp-feature-icon purple">&#x1F4BE;</div>
+        <h3>Multi-Tenant Sessions</h3>
+        <p>كل مستخدم له جلسة واتساب منفصلة ومستقلة — لا تداخل بين بيانات أي طرف.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-1">
+        <div class="lp-feature-icon orange">&#x1F4CA;</div>
+        <h3>لوحة تحكم Dashboard</h3>
+        <p>إحصائيات حية — عدد الرسائل المرسلة، وقت التشغيل، آخر النشاطات، وكل ما تحتاجه لمراقبة أدائك.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-2">
+        <div class="lp-feature-icon red">&#x1F468;&#x200D;&#x1F4BB;</div>
+        <h3>Admin Panel</h3>
+        <p>لوحة إدارة متقدمة للمشرفين فقط — إحصائيات شاملة، إدارة المستخدمين والجلسات والسجلات.</p>
+      </div>
+      <div class="lp-feature-card lp-reveal lp-reveal-delay-3">
+        <div class="lp-feature-icon indigo">&#x1F4CB;</div>
+        <h3>سجلات النشاطات</h3>
+        <p>تتبع كامل لجميع الأحداث والنشاطات — إرسال رسائل، أخطاء النظام، ودخول المستخدمين.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="landing-section" id="how-it-works" style="background:rgba(15,23,42,0.4)">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-label lp-reveal">&#x1F4E6; كيف تبدأ</div>
+      <h2 class="section-title lp-reveal lp-reveal-delay-1">ثلاث خطوات <span>فقط</span></h2>
+      <p class="section-desc lp-reveal lp-reveal-delay-2" style="margin:0 auto">ابدأ بإدارة بوتك في دقائق معدودة</p>
+    </div>
+    <div class="lp-steps">
+      <div class="lp-step lp-reveal lp-reveal-delay-1">
+        <div class="lp-step-number">1</div>
+        <h3>أنشئ حسابك</h3>
+        <p>سجّل في المنصة مجاناً باستخدام رقم هاتفك وكلمة مرور آمنة</p>
+      </div>
+      <div class="lp-step lp-reveal lp-reveal-delay-2">
+        <div class="lp-step-number">2</div>
+        <h3>اربط واتساب</h3>
+        <p>قم بمسح QR Code أو أدخل كود الربط لربط حسابك بالواتساب</p>
+      </div>
+      <div class="lp-step lp-reveal lp-reveal-delay-3">
+        <div class="lp-step-number">3</div>
+        <h3>شغّل البوت</h3>
+        <p>فعّل ردود البوت التلقائية وتحكم في الإعدادات من لوحة التحكم</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="lp-cta" id="cta">
+    <div class="lp-cta-card lp-reveal">
+      <h2>جاهز لتحويل <span>تجربة عملائك؟</span></h2>
+      <p>انضم لآلاف المستخدمين الذين يديرون بوتاتهم بنجاح على AbdullahBot</p>
+      <div class="lp-cta-buttons">
+        <a href="./register.html" class="btn-hero btn-primary">&#x1F680; ابدأ الآن مجاناً</a>
+        <a href="./login.html" class="btn-hero btn-secondary">&#x1F512; لديك حساب؟ سجّل دخولك</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="landing-section" id="about" style="background:rgba(15,23,42,0.4)">
+    <div class="lp-credits-card lp-reveal">
+      <div class="section-label">&#x1F468;&#x200D;&#x1F4BB; عن المطور</div>
+      <div class="lp-credits-avatar">
+        <!-- ضع صورتك هنا أيضاً:<br><img src="./assets/abdullah.jpg" alt="عبدالله الحلو"> -->
+        <span style="font-size:36px;opacity:0.5">&#x1F464;</span>
+      </div>
+      <div class="lp-credits-name">عبدالله الحلو</div>
+      <div class="lp-credits-role">مطور ومهندس برمجيات</div>
+      <p class="lp-credits-desc">مصمم ومطور هذه المنصة بالكامل. شغفي هو بناء أدوات ذكية تُبسّط حياة الناس وتُحسّن تواصلهم عبر التقنيات الحديثة.</p>
+      <div class="lp-portrait-tags" style="margin-top:16px">
+        <span class="lp-portrait-tag">Node.js</span>
+        <span class="lp-portrait-tag">Python</span>
+        <span class="lp-portrait-tag">WhatsApp API</span>
+        <span class="lp-portrait-tag">AI / ML</span>
+        <span class="lp-portrait-tag">Full-Stack</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-footer-brand">
+        <div class="lp-footer-logo">&#x1F916;</div>
+        <div class="lp-footer-text"><strong>AbdullahBot</strong> — منصة بوت واتساب الذكية</div>
+      </div>
+      <div class="lp-footer-text">&#xA9; 2026 <strong>عبدالله الحلو</strong> — جميع الحقوق محفوظة</div>
+      <div class="lp-footer-links">
+        <a href="./login.html">تسجيل الدخول</a>
+        <a href="./register.html">إنشاء حساب</a>
+        <a href="./dashboard.html">لوحة التحكم</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('lpHamburger');
+    const mobileMenu = document.getElementById('lpMobileMenu');
+    if (hamburger) {
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+      });
+    }
+    function closeMobileMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    }
+
+    // Navbar scroll effect
+    const nav = document.getElementById('lpNav');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 20) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }, { passive: true });
+
+    // Scroll reveal
+    function revealOnScroll() {
+      document.querySelectorAll('.lp-reveal').forEach(function(el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88)
+          el.classList.add('lp-visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll, { passive: true });
+    window.addEventListener('load', revealOnScroll);
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var t = document.querySelector(this.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(function(r) { console.log("SW registered", r.scope); })
+          .catch(function(e) { console.log("SW failed", e); });
+      });
+    }
+  </script>
+</body>
+</html>

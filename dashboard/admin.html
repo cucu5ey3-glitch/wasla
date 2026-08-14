@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AbdullahBot Admin">
+    <meta name="format-detection" content="telephone=no">
+    <title>Admin Panel - AbdullahBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+</head>
+<body>
+    <div class="background"><div class="glow glow-one" style="background:#a855f7"></div><div class="glow glow-two" style="background:#6366f1"></div><div class="glow glow-three"></div></div>
+    <div class="app" id="app">
+                <div class="drawer-overlay" id="drawerOverlay"></div>
+        <aside class="mobile-drawer" id="mobileDrawer">
+            <div class="brand"><div class="brand-icon">&#x26A1;</div><div><h2>Admin Panel</h2><span>لوحة الإدارة</span></div></div>
+            <nav class="navigation"><div class="nav-title">الإدارة</div>
+                <button class="nav-item active" data-page="overview"><span>&#x1F4CA;</span><span>نظرة عامة</span></button>
+                <button class="nav-item" data-page="users"><span>&#x1F465;</span><span>المستخدمين</span></button>
+                <button class="nav-item" data-page="sessions"><span>&#x1F4F1;</span><span>الجلسات</span></button>
+                <button class="nav-item" data-page="logs"><span>&#x1F4CB;</span><span>السجلات</span></button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-item" id="dashBtnMobile"><span>&#x1F3E0;</span><span>لوحة المستخدم</span></button>
+                <button class="nav-item logout-btn" id="logoutBtnMobile"><span>&#x1F6AA;</span><span>تسجيل الخروج</span></button>
+            </div>
+        </aside>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div><h2>Admin Panel</h2><span>لوحة الإدارة</span></div>
+            </div>
+            <nav class="navigation">
+                <div class="nav-title">الإدارة</div>
+                <button class="nav-item active" data-page="overview"><span>📊</span><span>نظرة عامة</span></button>
+                <button class="nav-item" data-page="users"><span>👥</span><span>المستخدمين</span></button>
+                <button class="nav-item" data-page="sessions"><span>📱</span><span>الجلسات</span></button>
+                <button class="nav-item" data-page="logs"><span>📋</span><span>السجلات</span></button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-item" id="dashBtn"><span>🏠</span><span>لوحة المستخدم</span></button>
+                <button class="nav-item logout-btn" id="logoutBtn"><span>🚪</span><span>تسجيل الخروج</span></button>
+            </div>
+        </aside>
+                    <div class="topbar">
+                <button class="hamburger" id="hamburgerBtn" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+                <div class="mobile-brand"><div class="brand-icon" style="width:34px;height:34px;font-size:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--purple))">&#x26A1;</div><span>Admin Panel</span></div>
+            </div>
+        <main class="main-content">
+            <nav class="bottom-nav" aria-label="التنقل">
+                <div class="bottom-nav-inner">
+                    <button class="bottom-nav-item active" data-page="overview"><span>&#x1F4CA;</span><span>النظرة</span></button>
+                    <button class="bottom-nav-item" data-page="users"><span>&#x1F465;</span><span>المستخدمين</span></button>
+                    <button class="bottom-nav-item" data-page="sessions"><span>&#x1F4F1;</span><span>الجلسات</span></button>
+                    <button class="bottom-nav-item" data-page="logs"><span>&#x1F4CB;</span><span>السجلات</span></button>
+                </div>
+            </nav>
+            <section class="page active-page" id="overview">
+                <div class="page-header">
+                    <div><span class="eyebrow">ADMIN</span><h1>نظرة عامة ⚡</h1><p>إحصائيات المنصة الكاملة</p></div>
+                    <div class="user-badge" id="userBadge"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon" style="background:rgba(168,85,247,0.12)">👥</div><div class="stat-value" id="admUsers">0</div><div class="stat-label">إجمالي المستخدمين</div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:rgba(34,197,94,0.12)">📡</div><div class="stat-value" id="admActive">0</div><div class="stat-label">جلسات نشطة</div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:rgba(99,102,241,0.12)">💬</div><div class="stat-value" id="admMsgs">0</div><div class="stat-label">الرسائل</div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:rgba(56,189,248,0.12)">⏱️</div><div class="stat-value" id="admUptime">0d 0h</div><div class="stat-label">وقت التشغيل</div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">📋 آخر النشاطات</span></div>
+                    <div id="admActivityList" style="padding:16px;color:var(--muted);font-size:13px">جاري التحميل...</div>
+                </div>
+            </section>
+            <section class="page" id="users">
+                <div class="page-header"><div><span class="eyebrow">USERS</span><h1>المستخدمين 👥</h1><p>إدارة حسابات المستخدمين</p></div></div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">قائمة المستخدمين</span></div>
+                    <div style="overflow-x:auto">
+                        <table id="admUsersTable"><thead><tr><th>ID</th><th>الاسم</th><th>الهاتف</th><th>الخطة</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>إجراءات</th></tr></thead><tbody id="admUsersBody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">جاري التحميل...</td></tr></tbody></table>
+                    </div>
+                </div>
+            </section>
+            <section class="page" id="sessions">
+                <div class="page-header"><div><span class="eyebrow">SESSIONS</span><h1>الجلسات 📱</h1><p>حالة جلسات واتساب للمستخدمين</p></div></div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">جلسات الواتساب</span></div>
+                    <div style="overflow-x:auto">
+                        <table id="admSessionsTable"><thead><tr><th>User ID</th><th>الحالة</th><th>آخر اتصال</th><th>محاولات إعادة الاتصال</th><th>إجراءات</th></tr></thead><tbody id="admSessionsBody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري التحميل...</td></tr></tbody></table>
+                    </div>
+                </div>
+            </section>
+            <section class="page" id="logs">
+                <div class="page-header"><div><span class="eyebrow">LOGS</span><h1>السجلات 📋</h1><p>سجل نشاطات النظام</p></div></div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">النشاطات</span></div>
+                    <div id="admLogsList" style="padding:16px;max-height:500px;overflow-y:auto"><div style="color:var(--muted);font-size:13px">جاري التحميل...</div></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="toast"></div>
+    <div class="install-banner" id="installBanner">
+        <div class="install-banner-icon">&#x1F4F1;</div>
+        <div class="install-banner-text"><strong>ثبّت AbdullahBot Admin</strong><p>استخدم لوحة الإدارة كتطبيق مستقل.</p></div>
+        <div class="install-banner-actions">
+            <button class="install-btn primary" id="installBtn">تثبيت</button>
+            <button class="install-btn secondary" id="dismissInstall">لاحقًا</button>
+        </div>
+    </div>
+    <div class="install-ios-guide" id="installIosGuide">
+        <button class="install-ios-close" id="installIosClose">&#x2715;</button>
+        <strong>&#x1F4F1; ثبّت AbdullahBot Admin</strong>
+        <div class="ios-steps" style="margin-top:8px">
+            <div class="ios-step">1&#x1F170;&#xFE0F; اضغط زر <strong>Share</strong> في المتصفح</div>
+            <div class="ios-step">2&#x1F170;&#xFE0F; اختر <strong>Add to Home Screen</strong></div>
+        </div>
+    </div>
+    <script src="./src/api.js"></script>
+    <script src="./pwa-utils.js"></script>
+    <script src="./admin.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(reg => console.log("SW registered", reg.scope))
+                    .catch(err => console.log("SW registration failed", err));
+            });
+        }
+    </script>
+</body>
+</html>

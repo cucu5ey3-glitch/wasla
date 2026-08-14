@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AbdullahBot">
+    <meta name="format-detection" content="telephone=no">
+    <title>إنشاء حساب - AbdullahBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+    <style>
+        .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-wrapper { display: flex; gap: 60px; align-items: center; max-width: 1000px; width: 100%; }
+        .auth-info { flex: 1; text-align: right; }
+        .auth-info h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+        .auth-info h1 span { background: linear-gradient(135deg, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .auth-info p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 30px; }
+        .auth-features { display: flex; flex-direction: column; gap: 16px; }
+        .auth-feature { display: flex; align-items: center; gap: 14px; }
+        .auth-feature-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .feature-purple { background: rgba(168,85,247,0.15); }
+        .feature-blue { background: rgba(56,189,248,0.15); }
+        .feature-green { background: rgba(34,197,94,0.15); }
+        .feature-orange { background: rgba(245,158,11,0.15); }
+        .auth-feature-text strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+        .auth-feature-text span { font-size: 11px; color: var(--muted); }
+        .auth-card { flex: 0 0 420px; background: rgba(15,23,42,0.85); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 36px; box-shadow: var(--shadow); }
+        .auth-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .auth-card > p { color: var(--muted); font-size: 12px; margin-bottom: 28px; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 7px; }
+        .field-input { position: relative; }
+        .field-input input { width: 100%; padding: 13px 44px 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s; direction: ltr; text-align: right; }
+        .field-input input:focus { border-color: var(--primary); }
+        .field-input input::placeholder { color: #475569; direction: rtl; text-align: right; }
+        .field-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.5; }
+        .toggle-pass { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; opacity: 0.5; color: var(--text); padding: 0; }
+        .field-hint { font-size: 10px; color: var(--muted); margin-top: 5px; }
+        .btn-register { width: 100%; padding: 14px; background: linear-gradient(135deg, #a855f7, #6366f1); color: white; border: none; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-register:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(99,102,241,0.35); }
+        .btn-register:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+        .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted); font-size: 11px; }
+        .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        .auth-footer { text-align: center; font-size: 12px; color: var(--muted); }
+        .auth-footer a { color: #a855f7; text-decoration: none; font-weight: 600; }
+        .auth-footer a:hover { text-decoration: underline; }
+        .auth-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; padding: 10px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 16px; display: none; }
+        .auth-success { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); color: #86efac; padding: 10px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 16px; display: none; }
+        @media (max-width: 768px) { .auth-wrapper { flex-direction: column; gap: 30px; } .auth-info { text-align: center; } .auth-card { flex: 0 0 auto; width: 100%; max-width: 420px; } .auth-features { align-items: center; } }
+    </style>
+</head>
+<body>
+    <div class="background"><div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div></div>
+    <div class="auth-page">
+        <div class="auth-wrapper">
+            <div class="auth-info">
+                <h1>ابدأ رحلتك الآن<br><span>أنشئ حساب جديد</span></h1>
+                <p>انضم إلى آلاف المستخدمين الذين يديرون بوتات الواتساب الخاصة بهم بسهولة واحترافية</p>
+                <div class="auth-features">
+                    <div class="auth-feature"><div class="auth-feature-icon feature-purple">🛡️</div><div class="auth-feature-text"><strong>ربط فوري وآمن</strong><span>ربط واتساب عبر QR Code أو كود الهاتف</span></div></div>
+                    <div class="auth-feature"><div class="auth-feature-icon feature-blue">📊</div><div class="auth-feature-text"><strong>إدارة متكاملة</strong><span>تحكم كامل في البوت والجلسات من لوحة تحكم واحدة</span></div></div>
+                    <div class="auth-feature"><div class="auth-feature-icon feature-green">🔒</div><div class="auth-feature-text"><strong>أمان وخصوصية</strong><span>حماية متقدمة لبياناتك وجلساتك</span></div></div>
+                    <div class="auth-feature"><div class="auth-feature-icon feature-orange">🎧</div><div class="auth-feature-text"><strong>دعم على مدار الساعة</strong><span>فريق دعم متاح لمساعدتك في أي وقت</span></div></div>
+                </div>
+            </div>
+            <div class="auth-card">
+                <h2>إنشاء حساب جديد</h2>
+                <p>املأ البيانات التالية لإنشاء حسابك</p>
+                <div class="auth-error" id="errorMsg"></div>
+                <div class="auth-success" id="successMsg"></div>
+
+                <!-- Step 1: registration -->
+                <form id="registerForm" autocomplete="on">
+                    <div class="field"><label>الاسم الكامل</label><div class="field-input"><input type="text" id="regName" placeholder="أدخل اسمك الكامل" required autocomplete="name"><span class="field-icon">👤</span></div></div>
+                    <div class="field"><label>رقم الهاتف</label><div class="field-input"><input type="tel" id="regPhone" placeholder="مثال: 20123456789" required autocomplete="tel" dir="ltr" style="text-align:left"><span class="field-icon">📱</span></div></div>
+                    <div class="field"><label>كلمة المرور</label><div class="field-input"><input type="password" id="regPassword" placeholder="أدخل كلمة المرور" required autocomplete="new-password" minlength="8"><button type="button" class="toggle-pass" onclick="togglePass('regPassword',this)">👁️</button></div><div class="field-hint">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div></div>
+                    <div class="field"><label>تأكيد كلمة المرور</label><div class="field-input"><input type="password" id="regConfirm" placeholder="أعد إدخال كلمة المرور" required autocomplete="new-password" minlength="8"><button type="button" class="toggle-pass" onclick="togglePass('regConfirm',this)">👁️</button></div></div>
+                    <button type="submit" class="btn-register" id="regBtn"><span>👤</span> إنشاء حساب جديد</button>
+                </form>
+
+                <div class="auth-divider">أو</div>
+                <div class="auth-footer">لديك حساب بالفعل؟ <a href="./login.html">تسجيل الدخول</a></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function togglePass(id, btn) { const inp = document.getElementById(id); if(inp.type==='password'){inp.type='text';btn.textContent='🙈'}else{inp.type='password';btn.textContent='👁️'} }
+        function showError(msg) { const el=document.getElementById('errorMsg'); el.textContent=msg; el.style.display='block'; document.getElementById('successMsg').style.display='none'; }
+        function showSuccess(msg) { const el=document.getElementById('successMsg'); el.textContent=msg; el.style.display='block'; document.getElementById('errorMsg').style.display='none'; }
+        function api(path, opts){ return fetch(path, Object.assign({headers:{'Content-Type':'application/json'}}, opts)); }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), password=document.getElementById('regPassword').value, confirm=document.getElementById('regConfirm').value, btn=document.getElementById('regBtn');
+            if(!name||!phone||!password){showError('الرجاء ملء جميع الحقول');return;}
+            if(password!==confirm){showError('كلمة المرور غير متطابقة');return;}
+            if(password.length<8){showError('كلمة المرور يجب أن تكون 8 أحرف على الأقل');return;}
+            btn.disabled=true; btn.innerHTML='<span>⏳</span> جاري التسجيل...';
+            try {
+                const res=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,phone,password})});
+                const data=await res.json();
+                if(!res.ok){
+                    // Prefer the real reason from the backend (error / message / reason)
+                    // so the user never sees a misleading generic message.
+                    const realMsg = data.error || data.message || data.reason || 'حدث خطأ أثناء التسجيل';
+                    showError(realMsg);
+                    console.error('[register] server responded', res.status, data);
+                }
+                else{
+                    localStorage.setItem('dash_token', data.token || '');
+                    localStorage.setItem('user', JSON.stringify(data.user||{id:data.userId,name,phone}));
+                    showSuccess('✅ تم إنشاء الحساب! جاري توجيهك لتسجيل الدخول...');
+                    setTimeout(()=>{ window.location.href='./login.html'; }, 1200);
+                }
+            } catch(err){showError('فشل الاتصال بالخادم. تأكد من تشغيل الخدمة.');}
+            finally{btn.disabled=false; btn.innerHTML='<span>👤</span> إنشاء حساب جديد';}
+        });
+    </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").then(function(r){console.log("SW ok");}).catch(function(e){console.log("SW fail",e);});});}</script>
+</body>
+</html>

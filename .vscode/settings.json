@@ -1,0 +1,12 @@
+{
+    "env": {
+        "ANTHROPIC_BASE_URL": "http://localhost:20128/v1",
+        "ANTHROPIC_AUTH_TOKEN": "sk-c66436341c6c1704-4c00b2-e8f9fe6f",
+        "ANTHROPIC_MODEL": "kr/claude-sonnet-4.5",
+        "ANTHROPIC_DEFAULT_FABLE_MODEL": "kr/claude-sonnet-4.5",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "kr/glm-5",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "cc/claude-sonnet-5",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "kr/claude-haiku-4.5"
+    },
+    "theme": "dark-ansi"
+}

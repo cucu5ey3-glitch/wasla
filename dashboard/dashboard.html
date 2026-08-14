@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AbdullahBot">
+    <meta name="format-detection" content="telephone=no">
+    <title>لوحة التحكم - AbdullahBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./whatsapp-connection.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+</head>
+<body>
+    <div class="background"><div class="glow glow-one"></div><div class="glow glow-two"></div><div class="glow glow-three"></div></div>
+    <div class="app" id="app">
+                <div class="drawer-overlay" id="drawerOverlay"></div>
+        <aside class="mobile-drawer" id="mobileDrawer">
+            <div class="brand"><div class="brand-icon">&#x1F916;</div><div><h2>AbdullahBot</h2><span id="userRole">User Panel</span></div></div>
+            <div class="connection" style="margin:5px 0 20px"><span class="status-dot" id="connDot"></span><span id="connText">غير متصل</span></div>
+            <nav class="navigation"><div class="nav-title">الرئيسية</div>
+                <button class="nav-item active" data-page="dashboard"><span>&#x1F3E0;</span><span>Dashboard</span></button>
+                <button class="nav-item" data-page="whatsapp"><span>&#x1F4F1;</span><span>WhatsApp</span></button>
+                <button class="nav-item" data-page="users"><span>&#x1F465;</span><span>المستخدمين</span></button>
+                <button class="nav-item" data-page="logs"><span>&#x1F4CB;</span><span>السجلات</span></button>
+                <button class="nav-item" data-page="bot-settings"><span>&#x1F916;</span><span>إعدادات البوت</span></button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-item" id="adminBtnMobile" style="display:none"><span>&#9881;&#65039;</span><span>Admin Panel</span></button>
+                <button class="nav-item logout-btn" id="logoutBtnMobile"><span>&#x1F6AA;</span><span>تسجيل الخروج</span></button>
+            </div>
+        </aside>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🤖</div>
+                <div><h2>AbdullahBot</h2><span id="userRole">User Panel</span></div>
+            </div>
+            <div class="connection">
+                <span class="status-dot" id="connDot"></span>
+                <span id="connText">غير متصل</span>
+            </div>
+            <nav class="navigation">
+                <div class="nav-title">الرئيسية</div>
+                <button class="nav-item active" data-page="dashboard">
+                    <span>🏠</span><span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="whatsapp">
+                    <span>📱</span><span>WhatsApp</span>
+                </button>
+                <button class="nav-item" data-page="users">
+                    <span>👥</span><span>المستخدمين</span>
+                </button>
+                <button class="nav-item" data-page="logs">
+                    <span>📋</span><span>السجلات</span>
+                </button>
+                <button class="nav-item" data-page="bot-settings">
+                    <span>🤖</span><span>إعدادات البوت</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-item" id="adminBtn" style="display:none">
+                    <span>⚙️</span><span>Admin Panel</span>
+                </button>
+                <button class="nav-item logout-btn" id="logoutBtn">
+                    <span>🚪</span><span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <!-- DASHBOARD PAGE -->
+            <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+                <div class="bottom-nav-inner">
+                    <button class="bottom-nav-item active" data-page="dashboard" aria-label="Dashboard"><span>&#x1F3E0;</span><span>الرئيسية</span></button>
+                    <button class="bottom-nav-item" data-page="whatsapp" aria-label="WhatsApp"><span>&#x1F4F1;</span><span>واتساب</span></button>
+                    <button class="bottom-nav-item" data-page="users" aria-label="المستخدمين"><span>&#x1F465;</span><span>المستخدمين</span></button>
+                    <button class="bottom-nav-item" data-page="logs" aria-label="السجلات"><span>&#x1F4CB;</span><span>السجلات</span></button>
+                    <button class="bottom-nav-item" data-page="bot-settings" aria-label="إعدادات البوت"><span>&#x1F916;</span><span>البوت</span></button>
+                </div>
+            </nav>
+            <section class="page active-page" id="dashboard">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>لوحة التحكم 📊</h1>
+                        <p>نظرة عامة على حالة البوت والنظام</p>
+                    </div>
+                    <div class="user-badge" id="userBadge"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(34,197,94,0.12)">📡</div>
+                        <div class="stat-value" id="statStatus">--</div>
+                        <div class="stat-label">حالة الواتساب</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(99,102,241,0.12)">💬</div>
+                        <div class="stat-value" id="statMsgs">0</div>
+                        <div class="stat-label">الرسائل المستلمة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(168,85,247,0.12)">🤖</div>
+                        <div class="stat-value" id="statAI">0</div>
+                        <div class="stat-label">ردود الذكاء الاصطناعي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:rgba(56,189,248,0.12)">⏱️</div>
+                        <div class="stat-value" id="statUptime">0d 0h</div>
+                        <div class="stat-label">وقت التشغيل</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📋 آخر النشاطات</span>
+                    </div>
+                    <div id="activityList" style="padding:16px; color:var(--muted); font-size:13px;">جاري التحميل...</div>
+                </div>
+            </section>
+            <!-- WHATSAPP PAGE -->
+            <section class="page" id="whatsapp">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">WHATSAPP</span>
+                        <h1>التحكم بواتساب 📱</h1>
+                        <p>إدارة اتصال بوت الواتساب الخاص بك</p>
+                    </div>
+                </div>
+                <div class="panel whatsapp-panel">
+                    <div class="panel-header">
+                        <span class="panel-title">📱 حالة اتصال WhatsApp</span>
+                        <span class="badge" id="sessionBadge">🔴 يحتاج تسجيل دخول</span>
+                    </div>
+
+                    <!-- REAL SUCCESS CARD (shown only on genuine Baileys "open") -->
+                    <div id="successCard" class="success-card hidden">
+                        <div class="success-icon">✅</div>
+                        <div class="success-title">تم ربط WhatsApp بنجاح</div>
+                        <div class="success-sub">رقم الواتساب: <span id="successPhone" dir="ltr">--</span></div>
+                        <div class="success-note">الجلسة متصلة فعلياً عبر Baileys (connection open).</div>
+                    </div>
+                    <!-- Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="qr" id="tabQR">📷 QR Code</button>
+                        <button class="auth-tab" data-tab="pairing" id="tabPairing">🔢 كود الربط</button>
+                    </div>
+                    <!-- QR Panel -->
+                    <div class="tab-content" id="qrPanel">
+                        <div class="qr-body">
+                            <div class="qr-box" id="qrBox">
+                                <div class="qr-placeholder"><span>📷</span><p>اضغط "ربط واتساب" لعرض QR Code</p></div>
+                            </div>
+                            <div class="qr-controls">
+                                <div class="control-group">
+                                    <div class="control-label">حالة الجلسة</div>
+                                    <div id="sessionStatus" style="font-size:13px;color:var(--muted)">يحتاج تسجيل دخول</div>
+                                </div>
+                                <div class="control-group">
+                                    <div class="control-label">محاولة إعادة الاتصال</div>
+                                    <div id="reconnectAttempts" style="font-size:13px;color:var(--muted)">0</div>
+                                </div>
+                                <div class="control-group">
+                                    <div class="control-label">آخر اتصال</div>
+                                    <div id="lastConnected" style="font-size:13px;color:var(--muted)">--</div>
+                                </div>
+                                <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+                                    <button class="button primary" id="connectBtn">📱 ربط واتساب</button>
+                                    <button class="button" id="restartBtn" disabled>🔄 إعادة تشغيل</button>
+                                    <button class="button danger" id="disconnectBtn" disabled>🚪 فصل WhatsApp</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pairing Code Panel -->
+                    <div class="tab-content" id="pairingPanel" style="display:none">
+                        <div id="pairingFormSection">
+                            <p style="padding:0 16px 12px;color:var(--muted);font-size:13px">أدخل رقم هاتفك المرتبط بواتساب للحصول على كود الربط</p>
+                            <div style="padding:0 16px 16px;display:flex;gap:10px;align-items:center;direction:ltr">
+                                <span style="color:var(--muted);font-size:14px">+</span>
+                                <input type="text" id="phoneNumber" placeholder="20123456789" dir="ltr"
+                                    style="flex:1;padding:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;text-align:left">
+                            </div>
+                            <div style="padding:0 16px 16px;display:flex;gap:10px">
+                                <button class="button primary" id="requestPairingBtn">🔢 الحصول على كود الربط</button>
+                            </div>
+                        </div>
+                        <div id="pairingResultSection" style="display:none">
+                            <p style="padding:0 16px 12px;color:var(--muted);font-size:13px">افتح واتساب → الإعدادات → الأجهزة المرتبطة → ربط جهاز → أدخل الكود</p>
+                            <div style="padding:0 16px 16px;text-align:center">
+                                <div style="font-size:13px;color:var(--muted);margin-bottom:8px">كود الربط الخاص بك (8 خانات)</div>
+                                <div id="pairingCodeDisplay" style="font-family:'Courier New',Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:4px;color:var(--success);direction:ltr;text-align:center;unicode-bidi:isolate;padding:16px;background:rgba(34,197,94,0.08);border:2px solid var(--success);border-radius:12px;text-transform:uppercase"></div>
+                                <button class="button" id="copyPairingBtn" style="margin-top:8px">📋 نسخ الكود</button>
+                            </div>
+                            <div id="pairingStatus" style="padding:0 16px 16px;text-align:center;color:var(--muted);font-size:13px">
+                                ⏳ في انتظار إتمام الربط من هاتفك...
+                            </div>
+                            <div style="padding:0 16px 16px;text-align:center">
+                                <button class="button" id="cancelPairingBtn">❌ إلغاء</button>
+                            </div>
+                        </div>
+                        <div id="pairingSuccessSection" style="display:none;text-align:center;padding:24px 16px">
+                            <div style="font-size:48px;margin-bottom:12px">✅</div>
+                            <div style="font-size:20px;font-weight:700;color:var(--success);margin-bottom:8px">تم ربط WhatsApp بنجاح</div>
+                            <div style="font-size:14px;color:var(--muted)">الرقم: <span id="pairedPhone" dir="ltr"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connection Actions -->
+                <div class="panel" style="margin-top:20px">
+                    <div class="panel-header">
+                        <span class="panel-title">إدارة الاتصال</span>
+                    </div>
+                    <div class="wa-action-grid">
+                        <button class="button secondary" id="waRestartBtn" disabled>🔄 إعادة الاتصال</button>
+                        <button class="button" id="waStopBtn" disabled style="background:var(--orange)">⏸️ فصل مؤقت</button>
+                        <button class="button danger" id="waLogoutBtn" disabled>❌ إلغاء الجلسة</button>
+                    </div>
+                </div>
+
+                <!-- Session Statistics -->
+                <div class="panel" style="margin-top:20px">
+                    <div class="panel-header">
+                        <span class="panel-title">📊 إحصائيات الجلسة</span>
+                    </div>
+                    <div class="wa-stats-grid">
+                        <div class="wa-stat-card">
+                            <div class="wa-stat-icon">📥</div>
+                            <div class="wa-stat-value" id="waStatsMessagesReceived">0</div>
+                            <div class="wa-stat-label">رسائل مستلمة</div>
+                        </div>
+                        <div class="wa-stat-card">
+                            <div class="wa-stat-icon">📤</div>
+                            <div class="wa-stat-value" id="waStatsMessagesSent">0</div>
+                            <div class="wa-stat-label">رسائل مرسلة</div>
+                        </div>
+                        <div class="wa-stat-card">
+                            <div class="wa-stat-icon">🔌</div>
+                            <div class="wa-stat-value" id="waStatsConnectCount">0</div>
+                            <div class="wa-stat-label">مرات الاتصال</div>
+                        </div>
+                        <div class="wa-stat-card">
+                            <div class="wa-stat-icon">⚡</div>
+                            <div class="wa-stat-value" id="waStatsDisconnectCount">0</div>
+                            <div class="wa-stat-label">مرات الانقطاع</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- USERS PAGE -->
+            <section class="page" id="users">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">CONTACTS</span>
+                        <h1>المستخدمين 👥</h1>
+                        <p>قائمة جهات الاتصال المتصلة بالبوت</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">دردشات WhatsApp</span></div>
+                    <div style="overflow-x:auto">
+                        <table id="usersTable">
+                            <thead><tr><th>الاسم</th><th>الهاتف</th><th>الرسائل</th><th>آخر تفاعل</th><th>إجراءات</th></tr></thead>
+                            <tbody id="usersBody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">جاري التحميل...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- LOGS PAGE -->
+            <section class="page" id="logs">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">LOGS</span>
+                        <h1>السجلات 📋</h1>
+                        <p>مراقبة أحداث البوت</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><span class="panel-title">النشاطات الأخيرة</span></div>
+                    <div id="logsList" style="padding:16px;max-height:500px;overflow-y:auto">
+                        <div style="color:var(--muted);font-size:13px">جاري التحميل...</div>
+                    </div>
+                </div>
+            </section>
+            <!-- BOT SETTINGS PAGE -->
+            <section class="page" id="bot-settings">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">BOT SETTINGS</span>
+                        <h1>🤖 إعدادات البوت</h1>
+                        <p>تحكّم كامل في سلوك البوت وطريقة الرد — يطبق فوراً على WhatsApp</p>
+                    </div>
+                    <div class="unsaved-badge" id="botSettingsUnsavedBadge" style="display:none">● تغييرات غير محفوظة</div>
+                </div>
+
+                <div id="botSettingsLoading" class="panel" style="text-align:center;padding:40px;color:var(--muted)">⏳ جاري تحميل إعدادات البوت...</div>
+                <div id="botSettingsContent" style="display:none">
+
+                    <!-- حالة البوت -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">🔋 حالة البوت</span></div>
+                        <div class="setting-item">
+                            <label class="switch">
+                                <input type="checkbox" id="bsEnabled" />
+                                <span class="slider"></span>
+                            </label>
+                            <div class="setting-info">
+                                <div class="setting-label">تشغيل البوت</div>
+                                <div class="setting-desc">عند إيقاف البوت لن يقوم بالرد على أي رسالة</div>
+                            </div>
+                        </div>
+                        <div id="bsStatusIndicator" class="status-indicator"></div>
+                        <div class="bot-control-buttons" style="display:flex;gap:10px;margin-top:12px">
+                            <button id="botOnBtn" class="btn-primary" style="flex:1">🤖 تشغيل البوت</button>
+                            <button id="botOffBtn" class="btn-secondary" style="flex:1">⏹️ إيقاف البوت</button>
+                        </div>
+                    </div>
+
+                    <!-- إعدادات الرد -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">💬 إعدادات الردود</span></div>
+                        <label class="checkbox-wrapper"><input type="checkbox" id="bsReplyPrivate" /><span>الرد على الرسائل الخاصة</span></label>
+                        <label class="checkbox-wrapper"><input type="checkbox" id="bsReplyGroups" /><span>الرد على رسائل الجروبات</span></label>
+                        <label class="checkbox-wrapper"><input type="checkbox" id="bsReplyMentions" /><span>الرد عند Mention فقط</span></label>
+                        <label class="checkbox-wrapper"><input type="checkbox" id="bsReplyCommands" /><span>الرد على الأوامر</span></label>
+                    </div>
+
+                    <!-- أسلوب الرد -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">🧠 أسلوب الرد</span></div>
+                        <select id="bsResponseStyle" class="form-select">
+                            <option value="balanced">⚖️ متوازن</option>
+                            <option value="formal">🧑💼 رسمي</option>
+                            <option value="egyptian">🇪🇬 مصري</option>
+                            <option value="funny">😂 هزلي</option>
+                            <option value="short">⚡ مختصر</option>
+                            <option value="custom">✍️ مخصص</option>
+                        </select>
+                        <div id="bsCustomPromptSection" class="hidden" style="margin-top:15px">
+                            <label class="setting-label">System Prompt مخصص:</label>
+                            <textarea id="bsSystemPrompt" class="form-textarea" rows="4" maxlength="5000" placeholder="اكتب التعليمات المخصصة للبوت..."></textarea>
+                            <div class="char-counter"><span id="bsSystemPromptCount">0</span>/5000</div>
+                        </div>
+                    </div>
+
+                    <!-- سرعة الرد -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">⏱️ سرعة الرد</span></div>
+                        <div class="setting-item" style="flex-direction:column;align-items:stretch;gap:10px">
+                            <div style="display:flex;justify-content:space-between">
+                                <label class="setting-label">تأخير الرد (Reply Delay)</label>
+                                <span class="reply-delay-value" id="bsDelayValue" dir="ltr">0 ms</span>
+                            </div>
+                            <input type="range" id="bsReplyDelay" min="0" max="60000" step="500" value="0" class="form-range" />
+                        </div>
+                    </div>
+
+                    <!-- إعدادات الجروبات -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">👥 إعدادات الجروبات</span></div>
+                        <label class="setting-label">وضع الجروبات:</label>
+                        <div class="radio-group">
+                            <label class="radio-wrapper"><input type="radio" name="bsGroupMode" value="all" /><span>🔘 كل الجروبات</span></label>
+                            <label class="radio-wrapper"><input type="radio" name="bsGroupMode" value="allowed" /><span>🔘 الجروبات المسموحة فقط</span></label>
+                            <label class="radio-wrapper"><input type="radio" name="bsGroupMode" value="blocked" /><span>🔘 استثناء جروبات محددة</span></label>
+                        </div>
+                        <div id="bsAllowedGroupsSection" class="hidden" style="margin-top:15px">
+                            <label class="setting-label">الجروبات المسموحة:</label>
+                            <div class="tag-input-wrap">
+                                <div class="tag-list" id="bsAllowedGroupsList"></div>
+                                <div class="tag-add">
+                                    <input type="text" id="bsAllowedGroupInput" dir="ltr" placeholder="120363XXXXXX@g.us" />
+                                    <button type="button" class="btn-mini" id="bsAddAllowedGroup">➕ إضافة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="bsBlockedGroupsSection" class="hidden" style="margin-top:15px">
+                            <label class="setting-label">الجروبات المحظورة:</label>
+                            <div class="tag-input-wrap">
+                                <div class="tag-list" id="bsBlockedGroupsList"></div>
+                                <div class="tag-add">
+                                    <input type="text" id="bsBlockedGroupInput" dir="ltr" placeholder="120363XXXXXX@g.us" />
+                                    <button type="button" class="btn-mini" id="bsAddBlockedGroup">➕ إضافة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- المستخدمين المحظورين -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">🚫 المستخدمين المحظورين</span></div>
+                        <div class="tag-input-wrap">
+                            <div class="tag-list" id="bsBlockedUsersList"></div>
+                            <div class="tag-add">
+                                <input type="text" id="bsBlockedUserInput" dir="ltr" placeholder="2015XXXXXXXX@s.whatsapp.net" />
+                                <button type="button" class="btn-mini" id="bsAddBlockedUser">➕ إضافة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الكلمات المحفزة -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">🎯 الكلمات المحفزة</span></div>
+                        <p class="setting-desc">سيرد البوت فقط على الرسائل التي تحتوي على إحدى هذه الكلمات (اتركها فارغة للرد على كل شيء).</p>
+                        <div class="tag-input-wrap">
+                            <div class="tag-list" id="bsTriggerList"></div>
+                            <div class="tag-add">
+                                <input type="text" id="bsTriggerInput" placeholder="مرحبا" />
+                                <button type="button" class="btn-mini" id="bsAddTrigger">➕ إضافة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الكلمات الممنوعة -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">⛔ الكلمات الممنوعة</span></div>
+                        <p class="setting-desc">لن يرد البوت على الرسائل التي تحتوي على إحدى هذه الكلمات.</p>
+                        <div class="tag-input-wrap">
+                            <div class="tag-list" id="bsIgnoreList"></div>
+                            <div class="tag-add">
+                                <input type="text" id="bsIgnoreInput" placeholder="توقف" />
+                                <button type="button" class="btn-mini" id="bsAddIgnore">➕ إضافة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الإحصائيات -->
+                    <div class="panel settings-card">
+                        <div class="panel-header"><span class="panel-title">📊 إحصائيات البوت</span></div>
+                        <div id="bsStats" class="stats-grid"></div>
+                    </div>
+
+                    <!-- أزرار -->
+                    <div class="settings-actions">
+                        <button id="bsSaveBtn" class="btn-primary">💾 حفظ الإعدادات</button>
+                        <button id="bsResetBtn" class="btn-secondary">↩️ إعادة الإعدادات الافتراضية</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="toast"></div>
+    <div class="install-banner" id="installBanner">
+        <div class="install-banner-icon">&#x1F4F1;</div>
+        <div class="install-banner-text"><strong>ثبّت AbdullahBot على جهازك</strong><p>استخدم المنصة كتطبيق مستقل للوصول السريع.</p></div>
+        <div class="install-banner-actions">
+            <button class="install-btn primary" id="installBtn">تثبيت التطبيق</button>
+            <button class="install-btn secondary" id="dismissInstall">لاحقًا</button>
+        </div>
+    </div>
+    <div class="install-ios-guide" id="installIosGuide">
+        <button class="install-ios-close" id="installIosClose">&#x2715;</button>
+        <strong>&#x1F4F1; ثبّت AbdullahBot</strong>
+        <div class="ios-steps" style="margin-top:8px">
+            <div class="ios-step">1&#x1F170;&#xFE0F; اضغط زر <strong>Share</strong> في المتصفح</div>
+            <div class="ios-step">2&#x1F170;&#xFE0F; اختر <strong>Add to Home Screen</strong></div>
+        </div>
+    </div>
+
+    <!-- Cancel Session Confirmation Modal -->
+    <div class="modal-overlay" id="cancelSessionModal" style="display:none">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <h3>إلغاء جلسة WhatsApp؟</h3>
+            <p>سيتم تسجيل خروج الحساب من البوت وحذف بيانات الربط الخاصة بك. لن يؤثر ذلك على أي حساب مستخدم آخر.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelSessionNo">إلغاء</button>
+                <button class="btn-danger" id="cancelSessionYes">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./src/api.js"></script>
+    <!-- QR is now rendered server-side to a PNG data-URL (no external CDN
+         dependency), so no client-side qrcode library is required. -->
+    <script src="./pwa-utils.js"></script>
+    <script src="./app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(reg => console.log("SW registered", reg.scope))
+                    .catch(err => console.log("SW registration failed", err));
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AbdullahBot">
+    <meta name="format-detection" content="telephone=no">
+    <title>تسجيل الدخول - AbdullahBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg">
+    <style>
+        .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-wrapper { display: flex; gap: 60px; align-items: center; max-width: 1000px; width: 100%; }
+        .auth-info { flex: 1; text-align: right; }
+        .auth-info h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+        .auth-info h1 span { background: linear-gradient(135deg, #22c55e, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .auth-info p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 30px; }
+        .auth-stats { display: flex; gap: 24px; margin-top: 20px; }
+        .auth-stat-value { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .auth-stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .auth-card { flex: 0 0 420px; background: rgba(15,23,42,0.85); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 36px; box-shadow: var(--shadow); }
+        .auth-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .auth-card > p { color: var(--muted); font-size: 12px; margin-bottom: 28px; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 7px; }
+        .field-input { position: relative; }
+        .field-input input { width: 100%; padding: 13px 44px 13px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s; direction: ltr; text-align: right; }
+        .field-input input:focus { border-color: var(--green); }
+        .field-input input::placeholder { color: #475569; direction: rtl; text-align: right; }
+        .field-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.5; }
+        .btn-login { width: 100%; padding: 14px; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border: none; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-login:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(34,197,94,0.35); }
+        .btn-login:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+        .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted); font-size: 11px; }
+        .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        .auth-footer { text-align: center; font-size: 12px; color: var(--muted); }
+        .auth-footer a { color: #22c55e; text-decoration: none; font-weight: 600; }
+        .auth-footer a:hover { text-decoration: underline; }
+        .auth-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; padding: 10px 14px; border-radius: 10px; font-size: 12px; margin-bottom: 16px; display: none; }
+        @media (max-width: 768px) { .auth-wrapper { flex-direction: column; gap: 30px; } .auth-info { text-align: center; } .auth-stats { justify-content: center; } .auth-card { flex: 0 0 auto; width: 100%; max-width: 420px; } }
+    </style>
+</head>
+<body>
+    <div class="background"><div class="glow glow-one" style="background:#22c55e"></div><div class="glow glow-two" style="background:#38bdf8"></div><div class="glow glow-three"></div></div>
+    <div class="auth-page">
+        <div class="auth-wrapper">
+            <div class="auth-info">
+                <h1>مرحباً بعودتك<br><span>سجل دخولك الآن</span></h1>
+                <p>إدارة بوتات الواتساب الخاصة بك بأفضل طريقة. تواصل مع عملائك تلقائياً ووحّد جهود فريقك في مكان واحد.</p>
+                <div class="auth-stats">
+                    <div class="auth-stat"><div class="auth-stat-value">+5K</div><div class="auth-stat-label">مستخدم نشط</div></div>
+                    <div class="auth-stat"><div class="auth-stat-value">99.9%</div><div class="auth-stat-label">وقت التشغيل</div></div>
+                    <div class="auth-stat"><div class="auth-stat-value">24/7</div><div class="auth-stat-label">دعم فني</div></div>
+                </div>
+            </div>
+            <div class="auth-card">
+                <h2>تسجيل الدخول</h2>
+                <p>أدخل بيانات حسابك للمتابعة</p>
+                <div class="auth-error" id="errorMsg"></div>
+                <form id="loginForm" autocomplete="on">
+                    <div class="field"><label>رقم الهاتف</label><div class="field-input"><input type="tel" id="loginPhone" placeholder="2010xxxxxxx" required autocomplete="username" dir="ltr" style="text-align:left"><span class="field-icon">📱</span></div></div>
+                    <div class="field"><label>كلمة المرور</label><div class="field-input"><input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password"><span class="field-icon">🔒</span></div></div>
+                    <button type="submit" class="btn-login" id="loginBtn"><span>🚀</span> تسجيل الدخول</button>
+                </form>
+                <div class="auth-divider">أو</div>
+                <div class="auth-footer">ليس لديك حساب؟ <a href="./register.html">إنشاء حساب جديد</a></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showError(msg) { const el=document.getElementById('errorMsg'); el.textContent=msg; el.style.display='block'; }
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const phone=document.getElementById('loginPhone').value.trim(), password=document.getElementById('loginPassword').value, btn=document.getElementById('loginBtn');
+            if(!phone||!password){showError('الرجاء ملء جميع الحقول');return;}
+            btn.disabled=true; btn.innerHTML='<span>⏳</span> جاري تسجيل الدخول...';
+            try {
+                const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,password})});
+                const data=await res.json();
+                if(!res.ok){
+                    showError(data.error || data.message || data.reason || 'بيانات الدخول غير صحيحة');
+                }
+                else{localStorage.setItem('dash_token',data.token); localStorage.setItem('user',JSON.stringify(data.user||{id:data.userId,phone})); window.location.href='./dashboard.html';}
+            } catch(err){showError('فشل الاتصال بالخادم. تأكد من تشغيل الخدمة.');}
+            finally{btn.disabled=false; btn.innerHTML='<span>🚀</span> تسجيل الدخول';}
+        });
+    </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js").then(function(r){console.log("SW ok");}).catch(function(e){console.log("SW fail",e);});});}</script>
+</body>
+</html>
