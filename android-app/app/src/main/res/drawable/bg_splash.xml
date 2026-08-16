@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WA Bot Logo — Robot with glowing green eyes and WhatsApp badge -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+  <!-- Dark circular background -->
+  <path
+      android:fillColor="#0a0f1e"
+      android:pathData="M120,120 m-100,0 a100,100 0,1 1,200 0 a100,100 0,1 1,-200 0"/>
+
+  <!-- Outer neon ring glow -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#22c55e"
+      android:strokeWidth="4"
+      android:strokeAlpha="0.6"
+      android:pathData="M120,20 a100,100 0,1 1,0 200 a100,100 0,1 1,0 -200"/>
+
+  <!-- Inner neon ring -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#4ade80"
+      android:strokeWidth="2"
+      android:pathData="M120,30 a90,90 0,1 1,0 180 a90,90 0,1 1,0 -180"/>
+
+  <!-- Robot head -->
+  <path
+      android:fillColor="#0f1c33"
+      android:strokeColor="#4ade80"
+      android:strokeWidth="3"
+      android:pathData="M76,85 c0,-20.46 16.54,-37 37,-37 h0 c20.46,0 37,16.54 37,37 v30 c0,20.46 -16.54,37 -37,37 h0 c-20.46,0 -37,-16.54 -37,-37 z"/>
+
+  <!-- Left eye (glowing) -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M88,100 c0,-8.28 6.72,-15 15,-15 h0 c8.28,0 15,6.72 15,15 v0 c0,8.28 -6.72,15 -15,15 h0 c-8.28,0 -15,-6.72 -15,-15 z"/>
+
+  <!-- Right eye (glowing) -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M122,100 c0,-8.28 6.72,-15 15,-15 h0 c8.28,0 15,6.72 15,15 v0 c0,8.28 -6.72,15 -15,15 h0 c-8.28,0 -15,-6.72 -15,-15 z"/>
+
+  <!-- Happy smile -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#4ade80"
+      android:strokeWidth="3"
+      android:strokeLineCap="round"
+      android:pathData="M90,130 c10,12 40,12 50,0"/>
+
+  <!-- WhatsApp badge on chest -->
+  <path
+      android:fillColor="#22c55e"
+      android:pathData="M120,155 m-18,0 a18,18 0,1 1,36 0 a18,18 0,1 1,-36 0"/>
+
+  <!-- WA checkmark inside badge -->
+  <path
+      android:fillColor="#0a0f1e"
+      android:pathData="M112,154 c4,-4 12,-4 16,0"/>
+
+  <!-- Antenna -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M120,48 l0,-14 m-8,7 l16,0"/>
+
+  <!-- Antenna tip glow -->
+  <path
+      android:fillColor="#22c55e"
+      android:pathData="M120,30 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0"/>
+
+</vector>

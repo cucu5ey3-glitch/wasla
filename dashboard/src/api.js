@@ -53,6 +53,11 @@ class WhatsAppBotAPI {
   static async blockUser(jid) { return this.request('/users/block?jid=' + encodeURIComponent(jid)); }
   static async unblockUser(jid) { return this.request('/users/unblock?jid=' + encodeURIComponent(jid)); }
 
+  // Chat Presence (Auto-Pause / Auto-Resume)
+  static async setChatActive(jid) { return this.request('/chat/presence', { method: 'POST', body: JSON.stringify({ jid }) }); }
+  static async clearChatActive(jid) { return this.request('/chat/presence', { method: 'DELETE', body: JSON.stringify({ jid }) }); }
+  static async getChatActive()   { return this.request('/chat/presence'); }
+
   // Admin
   static async isAdmin() {
     const u = this.getUser();

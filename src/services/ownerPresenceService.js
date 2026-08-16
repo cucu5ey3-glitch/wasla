@@ -85,9 +85,25 @@ function createOwnerPresenceService({ ownerNumber, logger }) {
         cleanupInterval.unref();
     }
 
+    function getActiveChats(userId) {
+        const chats = getChatsForUser(userId);
+        return Array.from(chats.keys());
+    }
+
+    function clearOwnerActive(userId, chatId) {
+        if (!chatId) return;
+        const chats = getChatsForUser(userId);
+        const removed = chats.delete(chatId);
+        if (removed) {
+            logger.info({ userId, chatId }, "🟢 Owner active cleared — bot can reply again");
+        }
+    }
+
     return {
         setOwnerActive,
         isOwnerActive,
+        getActiveChats,
+        clearOwnerActive,
         cleanExpired,
     };
 }

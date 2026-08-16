@@ -1,13 +1,13 @@
 {
-  "name": "AbdullahBot",
-  "short_name": "AbdullahBot",
+  "name": "WA Bot",
+  "short_name": "WA Bot",
   "description": "منصة إدارة بوتات واتساب",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070b14",
-  "theme_color": "#6366f1",
+  "background_color": "#050810",
+  "theme_color": "#22c55e",
   "icons": [
     {
       "src": "./assets/icon-192.svg",

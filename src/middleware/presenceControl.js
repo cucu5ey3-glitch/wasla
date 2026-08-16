@@ -65,7 +65,13 @@ function createPresenceControl({ botStateService, ownerPresenceService, database
 
     function registerOwnerActivity(userId, sock) { return true; }
 
-    return { handleCommand, shouldSkipReply, registerOwnerActivity };
+    function clearOwnerActivity(userId, jid) {
+        if (ownerPresenceService && typeof ownerPresenceService.clearOwnerActive === 'function') {
+            ownerPresenceService.clearOwnerActive(userId, jid);
+        }
+    }
+
+    return { handleCommand, shouldSkipReply, registerOwnerActivity, clearOwnerActivity };
 }
 
 module.exports = { createPresenceControl };

@@ -753,7 +753,15 @@ function createSessionManager({
                         }
                     }
 
-                    if (qr) {
+                    // While in PAIRING state, a stray QR event from Baileys
+                    // (e.g. after an auto-reconnect post-stream-error) must
+                    // NOT override the active pairing flow. Ignoring keeps the
+                    // pairing code valid and lets the phone confirm normally.
+                    if (
+                        session.status !==
+                            SESSION_STATUSES.PAIRING &&
+                        qr
+                    ) {
                         session.status = SESSION_STATUSES.QR;
                         session.latestQR = qr;
                         // Mirror the freshest QR so getQR()/the dashboard keep
@@ -930,6 +938,49 @@ function createSessionManager({
                             },
                             `⚠️ Session ${id} WhatsApp connection closed`
                         );
+
+                        // ============================================
+                        // RESTART-REQUIRED HANDLER (statusCode 515)
+                        // ============================================
+                        // After the user accepts a pairing code on their
+                        // phone, WhatsApp sends statusCode 515
+                        // ("restartRequired") to tell the companion proxy
+                        // to tear down and reopen the connection so the
+                        // saved credentials can be used for a real link.
+                        // This is NOT a rejection. If creds.json exists on
+                        // disk the pairing already succeeded — we must
+                        // restart immediately (no backoff) so the new
+                        // socket loads those credentials and connects.
+                        if (
+                            session.status ===
+                                SESSION_STATUSES.PAIRING &&
+                            statusCode ===
+                                DisconnectReason.restartRequired
+                        ) {
+                            const hasCreds = fs.existsSync(
+                                session.authPath
+                            );
+                            dbgLog(id, "RESTART_REQUIRED_DURING_PAIRING", {
+                                hasCreds,
+                                authPath: session.authPath,
+                            });
+                            if (hasCreds) {
+                                logger?.info?.(
+                                    { userId: id },
+                                    `🔁 Session ${id} got 515(restartRequired) during pairing with valid creds — soft-restarting to finalize link`
+                                );
+                                session.pairingError = null;
+                                await restartSession(id);
+                                return;
+                            } else {
+                                // Creds not written yet — this 515 is unexpected.
+                                // Fall through to the generic guard below.
+                                logger?.warn?.(
+                                    { userId: id },
+                                    `⚠️ Session ${id} got 515 without saved creds — falling through to generic handler`
+                                );
+                            }
+                        }
 
                         // ============================================
                         // PAIRING-PRESERVING GUARD

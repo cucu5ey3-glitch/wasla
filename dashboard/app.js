@@ -10,6 +10,109 @@ document.addEventListener("DOMContentLoaded", () => {
     let statusPollInterval = null;
     let wasConnected = false; // tracks real Baileys "open" transition
 
+    // ========================================
+    // Chat Presence (Auto-Pause / Auto-Resume)
+    // ========================================
+    let activeChatJid = null;   // JID currently being viewed
+    let chatHeartbeatTimer = null;
+
+    function startChatHeartbeat(jid) {
+        if (chatHeartbeatTimer) clearInterval(chatHeartbeatTimer);
+        activeChatJid = jid;
+        // Send first signal immediately
+        API.setChatActive(jid).catch(() => {});
+        // Refresh every 15s so TTL (60s) never expires while viewing
+        chatHeartbeatTimer = setInterval(() => {
+            if (activeChatJid === jid) API.setChatActive(jid).catch(() => {});
+        }, 15000);
+        updateChatStatusUI(jid, true);
+    }
+
+    function closeChat() {
+        if (chatHeartbeatTimer) { clearInterval(chatHeartbeatTimer); chatHeartbeatTimer = null; }
+        const jid = activeChatJid;
+        activeChatJid = null;
+        // Remove from backend immediately — no TTL wait
+        if (jid) {
+            API.clearChatActive(jid).catch(() => {});
+        }
+        updateChatStatusUI(null, false);
+    }
+
+    function updateChatStatusUI(jid, isActive) {
+        var statusEl = document.getElementById("chatPresenceStatus");
+        if (!statusEl) return;
+        if (isActive && jid) {
+            var phone = String(jid).split("@")[0];
+            statusEl.textContent = "⏸️ المحادثة مفتوحة — البوت متوقف لـ " + phone;
+            statusEl.style.color = "#f39c12";
+        } else {
+            statusEl.textContent = "";
+        }
+    }
+
+    async function openChat(jid, name) {
+        closeChat(); // close any previously open chat first
+        try {
+            await API.setChatActive(jid);
+            startChatHeartbeat(jid);
+        } catch (e) { console.error("openChat error", e); }
+        // Load and display recent messages for this user
+        renderMessagesView(jid, name);
+    }
+
+    function renderMessagesView(jid, name) {
+        var tbody = document.getElementById("usersBody");
+        if (!tbody) return;
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">جارٍ تحميل الرسائل...</td></tr>';
+
+        API.getUserMessages(jid, 80).then(function(res) {
+            var msgList = res.messages || [];
+            var html = '';
+            if (msgList.length === 0) {
+                html = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">لا توجد رسائل بعد</td></tr>';
+            } else {
+                msgList.slice().reverse().forEach(function(m) {
+                    var cls = m.direction === 'outgoing' ? 'msg-out' : 'msg-in';
+                    var label = m.direction === 'outgoing' ? '🤖 Bot' : (name || 'مستخدم');
+                    html += '<tr class="' + cls + '"><td colspan="5" style="padding:10px 14px">'
+                        + '<span class="msg-label">' + label + '</span>'
+                        + '<span class="msg-time">' + fmtDate(m.created_at) + '</span>'
+                        + '<p class="msg-text">' + escHtml(String(m.content || '')) + '</p>'
+                        + '</td></tr>';
+                });
+            }
+            // Back button row at top
+            var backRow = '<tr><td colspan="5" style="padding:8px 14px;border-bottom:1px solid var(--border)">'
+                + '<button class="button small" onclick="backToUsers()">⟵ عودة للقائمة</button>'
+                + ' <strong style="margin-right:10px">' + escHtml(name || '') + '</strong>'
+                + ' <span style="color:var(--muted);font-size:12px;font-family:monospace">' + escHtml(jid) + '</span>'
+                + '</td></tr>';
+            tbody.innerHTML = backRow + html;
+            // Show status indicator
+            var statusEl = document.getElementById("chatPresenceStatus");
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                updateChatStatusUI(jid, true);
+            }
+        }).catch(function(e) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:red;padding:20px">فشل تحميل الرسائل</td></tr>';
+        });
+    }
+
+    function backToUsers() {
+        closeChat();
+        // Reload the users table — the <thead> is still intact in the DOM
+        loadUsers();
+    }
+
+    function escHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function escJs(s) {
+        return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
+    }
+
     // Navigation
     const navItems = document.querySelectorAll(".nav-item[data-page]");
     const pages = document.querySelectorAll(".page");
@@ -21,6 +124,8 @@ document.addEventListener("DOMContentLoaded", () => {
             pages.forEach(p => p.classList.remove("active-page"));
             const target = document.getElementById(page);
             if (target) target.classList.add("active-page");
+            // Close active chat whenever navigating to another page
+            if (page !== "users") closeChat();
         });
     });
 
@@ -274,7 +379,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     + '<td dir="ltr" style="text-align:right">' + (u.phone || "--") + '</td>'
                     + '<td>' + (u.message_count || 0) + '</td>'
                     + '<td>' + fmtDate(u.last_interaction) + '</td>'
-                    + '<td>' + blockBtn + '</td></tr>';
+                    + '<td>'
+                        + '<button class="button small" onclick="openChat(\'' + u.jid + '\',\'' + escJs(u.name) + '\')" style="margin-left:4px">💬 عرض المحادثة</button>'
+                        + ' ' + blockBtn
+                    + '</td></tr>';
             }).join("");
         } catch(e) { console.error("loadUsers error", e); }
     }
@@ -991,7 +1099,10 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        window.addEventListener("beforeunload", function(e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+        window.addEventListener("beforeunload", function(e) {
+            closeChat();
+            if (dirty) { e.preventDefault(); e.returnValue = ""; }
+        });
     })();
 
     initAuth().then(function(ok) { if (ok) startAutoRefresh(); });

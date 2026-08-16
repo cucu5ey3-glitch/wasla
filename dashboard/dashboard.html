@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#6366f1" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#22c55e" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="AbdullahBot">
+    <meta name="apple-mobile-web-app-title" content="WA Bot">
     <meta name="format-detection" content="telephone=no">
-    <title>لوحة التحكم - AbdullahBot</title>
+    <title>لوحة التحكم - WA Bot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
     <div class="app" id="app">
                 <div class="drawer-overlay" id="drawerOverlay"></div>
         <aside class="mobile-drawer" id="mobileDrawer">
-            <div class="brand"><div class="brand-icon">&#x1F916;</div><div><h2>AbdullahBot</h2><span id="userRole">User Panel</span></div></div>
+            <div class="brand"><div class="brand-icon">&#x1F916;</div><div><h2>WA Bot</h2><span id="userRole">User Panel</span></div></div>
             <div class="connection" style="margin:5px 0 20px"><span class="status-dot" id="connDot"></span><span id="connText">غير متصل</span></div>
             <nav class="navigation"><div class="nav-title">الرئيسية</div>
                 <button class="nav-item active" data-page="dashboard"><span>&#x1F3E0;</span><span>Dashboard</span></button>
@@ -40,8 +40,8 @@
         </aside>
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon">🤖</div>
-                <div><h2>AbdullahBot</h2><span id="userRole">User Panel</span></div>
+                <div class="brand-icon">&#x1F916;</div>
+                <div><h2>WA Bot</h2><span id="userRole">User Panel</span></div>
             </div>
             <div class="connection">
                 <span class="status-dot" id="connDot"></span>
@@ -101,7 +101,7 @@
                         <div class="stat-label">حالة الواتساب</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon" style="background:rgba(99,102,241,0.12)">💬</div>
+                        <div class="stat-icon" style="background:rgba(34,197,94,0.12)">💬</div>
                         <div class="stat-value" id="statMsgs">0</div>
                         <div class="stat-label">الرسائل المستلمة</div>
                     </div>
@@ -264,6 +264,7 @@
                 </div>
                 <div class="panel">
                     <div class="panel-header"><span class="panel-title">دردشات WhatsApp</span></div>
+                    <div id="chatPresenceStatus" style="display:none"></div>
                     <div style="overflow-x:auto">
                         <table id="usersTable">
                             <thead><tr><th>الاسم</th><th>الهاتف</th><th>الرسائل</th><th>آخر تفاعل</th><th>إجراءات</th></tr></thead>
@@ -448,7 +449,7 @@
     <div id="toast"></div>
     <div class="install-banner" id="installBanner">
         <div class="install-banner-icon">&#x1F4F1;</div>
-        <div class="install-banner-text"><strong>ثبّت AbdullahBot على جهازك</strong><p>استخدم المنصة كتطبيق مستقل للوصول السريع.</p></div>
+        <div class="install-banner-text"><strong>ثبّت WA Bot على جهازك</strong><p>استخدم المنصة كتطبيق مستقل للوصول السريع.</p></div>
         <div class="install-banner-actions">
             <button class="install-btn primary" id="installBtn">تثبيت التطبيق</button>
             <button class="install-btn secondary" id="dismissInstall">لاحقًا</button>
@@ -456,7 +457,7 @@
     </div>
     <div class="install-ios-guide" id="installIosGuide">
         <button class="install-ios-close" id="installIosClose">&#x2715;</button>
-        <strong>&#x1F4F1; ثبّت AbdullahBot</strong>
+        <strong>&#x1F4F1; ثبّت WA Bot</strong>
         <div class="ios-steps" style="margin-top:8px">
             <div class="ios-step">1&#x1F170;&#xFE0F; اضغط زر <strong>Share</strong> في المتصفح</div>
             <div class="ios-step">2&#x1F170;&#xFE0F; اختر <strong>Add to Home Screen</strong></div>

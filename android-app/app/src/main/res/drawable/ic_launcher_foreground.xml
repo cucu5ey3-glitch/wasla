@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <!-- Robot head -->
+  <path
+      android:fillColor="#0f1c33"
+      android:strokeColor="#4ade80"
+      android:strokeWidth="2"
+      android:pathData="M36,40 c0,-9.94 8.06,-18 18,-18 h0 c9.94,0 18,8.06 18,18 v16 c0,9.94 -8.06,18 -18,18 h0 c-9.94,0 -18,-8.06 -18,-18 z"/>
+  <!-- Left glowing eye -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M42,50 c0,-3.31 2.69,-6 6,-6 h0 c3.31,0 6,2.69 6,6 v0 c0,3.31 -2.69,6 -6,6 h0 c-3.31,0 -6,-2.69 -6,-6 z"/>
+  <!-- Right glowing eye -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M58,50 c0,-3.31 2.69,-6 6,-6 h0 c3.31,0 6,2.69 6,6 v0 c0,3.31 -2.69,6 -6,6 h0 c-3.31,0 -6,-2.69 -6,-6 z"/>
+  <!-- Happy smile -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#4ade80"
+      android:strokeWidth="2.5"
+      android:strokeLineCap="round"
+      android:pathData="M44,66 c4,5 16,5 20,0"/>
+  <!-- WA badge on chest -->
+  <path
+      android:fillColor="#22c55e"
+      android:pathData="M54,76 m-8,0 a8,8 0,1 1,16 0 a8,8 0,1 1,-16 0"/>
+  <path
+      android:fillColor="#0a0f1e"
+      android:pathData="M51,75 c2,-2 5,-2 7,0"/>
+  <!-- Antenna glow -->
+  <path
+      android:fillColor="#4ade80"
+      android:pathData="M54,22 l0,-5 m-3,2.5 l6,0"/>
+  <!-- Neon ring glow effect -->
+  <path
+      android:fillColor="#00000000"
+      android:strokeColor="#22c55e"
+      android:strokeWidth="1.5"
+      android:pathData="M30,54 c0,-13.26 10.74,-24 24,-24"/>
+</vector>

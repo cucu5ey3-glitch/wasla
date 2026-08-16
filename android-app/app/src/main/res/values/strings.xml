@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WA Bot</string>
+
+    <!-- Auth -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_phone_hint">رقم الهاتف</string>
+    <string name="login_password_hint">كلمة المرور</string>
+    <string name="login_button">دخول</string>
+    <string name="login_no_account">ليس لديك حساب؟</string>
+    <string name="login_register">سجّل الآن</string>
+    <string name="login_error">تأكد من رقم الهاتف وكلمة المرور</string>
+
+    <!-- Register -->
+    <string name="register_title">إنشاء حساب جديد</string>
+    <string name="register_name_hint">الاسم</string>
+    <string name="register_phone_hint">رقم الهاتف (مع رمز الدولة)</string>
+    <string name="register_password_hint">كلمة المرور</string>
+    <string name="register_button">تسجيل</string>
+    <string name="register_has_account">لديك حساب بالفعل؟</string>
+    <string name="register_login">تسجيل الدخول</string>
+    <string name="register_error_all_fields">يرجى ملء جميع الحقول</string>
+    <string name="register_success">تم إنشاء الحساب بنجاح</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome">مرحباً %s</string>
+    <string name="dashboard_bot_status">حالة البوت</string>
+    <string name="dashboard_session_status">حالة الجلسة</string>
+    <string name="dashboard_connect">ربط واتساب</string>
+    <string name="dashboard_start">تشغيل</string>
+    <string name="dashboard_stop">إيقاف</string>
+    <string name="dashboard_restart">إعادة تشغيل</string>
+    <string name="dashboard_logout_session">تسجيل الخروج</string>
+    <string name="dashboard_pairing_code">كود الربط</string>
+    <string name="dashboard_enter_phone">أدخل رقم هاتفك</string>
+    <string name="dashboard_request_code">طلب الكود</string>
+    <string name="dashboard_stats">الإحصائيات</string>
+    <string name="dashboard_messages">الرسائل</string>
+    <string name="dashboard_replies">الردود</string>
+    <string name="dashboard_ignored">المهملات</string>
+    <string name="dashboard_uptime">مدة التشغيل</string>
+    <string name="dashboard_memory">الذاكرة</string>
+    <string name="dashboard_settings">إعدادات البوت</string>
+    <string name="dashboard_ai_enabled">الذكاء الاصطناعي مفعل</string>
+    <string name="dashboard_bot_enabled">البوت مفعل</string>
+    <string name="dashboard_enable_ai">تفعيل الذكاء الاصطناعي</string>
+    <string name="dashboard_enable_bot">تفعيل البوت</string>
+    <string name="dashboard_activities">النشاطات</string>
+    <string name="dashboard_show_floating">إظهار الزر العائم</string>
+    <string name="dashboard_hide_floating">إخفاء الزر العائم</string>
+    <string name="dashboard_logout">تسجيل الخروج</string>
+
+    <!-- Session Statuses -->
+    <string name="status_idle">خامل</string>
+    <string name="status_starting">جارٍ البدء…</string>
+    <string name="status_qr">بانتظار QR</string>
+    <string name="status_pairing">بانتظار كود الربط</string>
+    <string name="status_connected">متصل ✓</string>
+    <string name="status_connecting">جارٍ الاتصال…</string>
+    <string name="status_disconnected">غير متصل</string>
+    <string name="status_logged_out">تم تسجيل الخروج</string>
+    <string name="status_error">خطأ</string>
+
+    <!-- Floating Button -->
+    <string name="floating_bot_control">تحكم البوت</string>
+    <string name="floating_start">تشغيل</string>
+    <string name="floating_stop">إيقاف</string>
+    <string name="floating_hide">إخفاء</string>
+    <string name="floating_status_running">البوت يعمل</string>
+    <string name="floating_status_stopped">البوت متوقف</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">تحكم البوت</string>
+    <string name="notif_channel_desc">إعلام حالة البوت في الخلفية</string>
+    <string name="notif_title">WA Bot يعمل</string>
+    <string name="notif_content">اضغط للتحكم بالبوت</string>
+
+    <!-- Error Messages -->
+    <string name="err_network">خطأ في الاتصال بالشبكة</string>
+    <string name="err_unauthorized">انتهت صلاحية الجلسة، يرجى إعادة الدخول</string>
+    <string name="err_unknown">حدث خطأ غير متوقع</string>
+    <string name="err_permission_overlay">صلاحيات العرض فوق التطبيقات مطلوبة</string>
+    <string name="err_permission_notification">صلاحيات الإشعارات مطلوبة للخدمةBackgroundية</string>
+</resources>

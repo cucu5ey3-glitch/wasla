@@ -2218,6 +2218,66 @@ const dashboardServer =
             }
 
             // ====================================
+            // CHAT PRESENCE — Auto-Pause / Auto-Resume
+            // When dashboard opens a chat, frontend calls POST /api/chat/presence.
+            // ownerPresenceService.setOwnerActive(userId, jid) sets a 60s TTL.
+            // presenceControl.shouldSkipReply() already checks isOwnerActive().
+            // GET  /api/chat/presence  → { activeJids: [...] }
+            // POST /api/chat/presence  → body: { jid }
+            // ====================================
+            if (pathname === "/api/chat/presence") {
+                if (request.method === "GET") {
+                    const userId = currentUser?.appUserId;
+                    try {
+                        const activeJids = ownerPresenceService.getActiveChats?.(userId) || [];
+                        sendJSON(response, 200, { success: true, activeJids });
+                    } catch (e) {
+                        logger.error({ error: e?.message || e }, "❌ GET /api/chat/presence error");
+                        sendJSON(response, 500, { success: false, error: String(e?.message || e) });
+                    }
+                    return;
+                }
+                if (request.method === "POST") {
+                    const userId = currentUser?.appUserId;
+                    try {
+                        const body = await readRequestBody(request);
+                        const jid = body?.jid ? String(body.jid).trim() : null;
+                        if (!jid) {
+                            sendJSON(response, 400, { success: false, error: "jid is required" });
+                            return;
+                        }
+                        ownerPresenceService.setOwnerActive(userId, jid);
+                        logger.info({ userId, jid }, "👤 Chat opened → auto-reply paused");
+                        sendJSON(response, 200, { success: true, jid });
+                    } catch (e) {
+                        logger.error({ error: e?.message || e }, "❌ POST /api/chat/presence error");
+                        sendJSON(response, 500, { success: false, error: String(e?.message || e) });
+                    }
+                    return;
+                }
+                if (request.method === "DELETE") {
+                    const userId = currentUser?.appUserId;
+                    try {
+                        const body = await readRequestBody(request);
+                        const jid = body?.jid ? String(body.jid).trim() : null;
+                        if (!jid) {
+                            sendJSON(response, 400, { success: false, error: "jid is required" });
+                            return;
+                        }
+                        presenceControl.clearOwnerActivity(userId, jid);
+                        logger.info({ userId, jid }, "👤 Chat closed → auto-reply resumed immediately");
+                        sendJSON(response, 200, { success: true, jid });
+                    } catch (e) {
+                        logger.error({ error: e?.message || e }, "❌ DELETE /api/chat/presence error");
+                        sendJSON(response, 500, { success: false, error: String(e?.message || e) });
+                    }
+                    return;
+                }
+                sendJSON(response, 405, { success: false, error: "Method not allowed" });
+                return;
+            }
+
+            // ====================================
             // ACTIVITIES
             // ====================================
 

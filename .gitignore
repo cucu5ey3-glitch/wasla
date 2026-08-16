@@ -1,49 +1,40 @@
-# Dependencies
-node_modules/
-
 # Environment / secrets
 .env
 .env.*
 !.env.example
 
-# Databases / local data
-*.sqlite
-*.sqlite3
-*.db
-*.sqlite-wal
-*.sqlite-shm
-*-wal
-*-shm
-
-# Logs
-*.log
-*.err
-*.out
-*.pid
-logs/
-
-# Test / temporary files
-test-token.txt
-data/test-*.sqlite*
-scripts/_*.txt
-
-# WhatsApp sessions / auth data
+# Authentication & sessions
 auth/
 auth_info/
 sessions/
-session/
-whatsapp-session/
-baileys_auth_info/
 
-# OS / editor
-.DS_Store
-Thumbs.db
-.vscode/*
-!.vscode/settings.json
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+bot.sqlite
 
-# Root log dumps (boot/log capture files: logs_backend_out.txt, etc.)
-logs_*.txt
+# Data & logs
+data/
+logs/
+*.log
+*.err
+*.out
 
-# AI tool / runtime artifacts (not application source)
+# Test tokens
+test-token.txt
+
+# AI agent skills
 .agents/
-skills-lock.json
+
+# Node modules
+node_modules/
+
+# Android build artifacts
+android-app/keystores/
+android-app/keystore.properties
+android-app/app/build/
+android-app/.gradle/
+
+# Hugging Face transformers cache
+node_modules/@huggingface/transformers/.cache/
