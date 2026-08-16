@@ -2747,18 +2747,3 @@ function getBotStats(userId) {
     };
 }
 
-// ========================================
-// Close Database
-// ========================================
-
-function closeDatabase() {
-    if (!db) {
-        return;
-    }
-
-    try {
-        db.close();
-    } catch { }
-
-    db = null;
-}
