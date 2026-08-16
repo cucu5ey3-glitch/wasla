@@ -24,6 +24,7 @@
     "@elevenlabs/elevenlabs-js": "^2.62.0",
     "@google-cloud/text-to-speech": "^6.2.0",
     "@huggingface/transformers": "^4.2.0",
+    "@vercel/analytics": "^1.4.1",
     "@whiskeysockets/baileys": "^7.0.0-rc14",
     "better-sqlite3": "^13.0.3",
     "dotenv": "^17.4.2",
